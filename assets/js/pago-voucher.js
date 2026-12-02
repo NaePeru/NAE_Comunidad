@@ -28,6 +28,8 @@ export function renderPantallaPago(course, containerId = 'curso-container') {
   const container = document.getElementById(containerId);
   if (!container) return;
   const PRECIO_CURSO = precioDe(course);
+  // grupo del curso desde la BD (si existe) — respaldo al grupo actual
+  window.__grupoCurso = course.grupo_whatsapp || 'https://chat.whatsapp.com/DQnqos5PkyrC1Ty4drotY6';
 
   container.innerHTML = `
     <div class="course-back" onclick="window.__volverCatalogo()">← Volver al catálogo</div>
@@ -257,7 +259,7 @@ function initVoucherFunctions() {
           <div style="font-size:13px; color:var(--muted); margin-bottom:16px; text-align:left; line-height:1.7; padding:0 12px;">
             📧 <strong>Revisa tu correo:</strong> te enviamos la confirmación de tu matrícula.<br>
             💬 <strong>Únete al grupo de WhatsApp del curso</strong> — ahí llega el enlace de cada clase:<br>
-            <a href="https://chat.whatsapp.com/DQnqos5PkyrC1Ty4drotY6" target="_blank" style="color:#3B82F6; font-weight:bold;">👉 Grupo del curso</a>
+            <a href="${window.__grupoCurso}" target="_blank" style="color:#3B82F6; font-weight:bold;">👉 Grupo del curso</a>
           </div>
           <button class="btn btn-primary" onclick="location.reload()" style="width:100%;">
             ▶ Entrar al curso

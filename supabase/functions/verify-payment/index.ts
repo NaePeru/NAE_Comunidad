@@ -214,8 +214,11 @@ Deno.serve(async (req) => {
           const BREVO_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
           if (BREVO_KEY) {
             const { data: cursoInfo } = await supabaseAdmin.from('courses')
-              .select('titulo').eq('id', courseId).single();
+              .select('titulo, grupo_whatsapp').eq('id', courseId).single();
             const nombreCurso = cursoInfo?.titulo || 'tu curso';
+            // grupo del curso desde la BD (migración 21) — respaldo al grupo actual si no existe
+            const GRUPO_DEFAULT = 'https://chat.whatsapp.com/DQnqos5PkyrC1Ty4drotY6';
+            const grupoCurso = (cursoInfo as { grupo_whatsapp?: string })?.grupo_whatsapp || GRUPO_DEFAULT;
             const primerNombre = (perfil?.nombre || user.email?.split('@')[0] || 'alumno').split(' ')[0];
             const htmlBienvenida = `
             <div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px 16px;background:#FFFFFF;color:#1F2937;font-size:15px;line-height:1.8;">
@@ -224,7 +227,7 @@ Deno.serve(async (req) => {
               </div>
               <p>&#161;Hola, <b>${primerNombre}</b>! Tu matr&iacute;cula en <b style="color:#0F2A43;">${nombreCurso}</b> queda confirmada &#127881;</p>
               <p>&#128226; &Uacute;nete al grupo de WhatsApp del curso (ah&iacute; llega el enlace de cada clase):<br>
-              <a href="https://chat.whatsapp.com/DQnqos5PkyrC1Ty4drotY6" style="color:#E05C2A;font-weight:bold;text-decoration:underline;">&gt;&gt; Grupo del curso Power BI</a></p>
+              <a href="${grupoCurso}" style="color:#E05C2A;font-weight:bold;text-decoration:underline;">&gt;&gt; Grupo del curso Power BI</a></p>
               <p>Nos vemos en clase.</p>
               <div style="margin-top:18px;padding-top:12px;border-top:1px solid #E3E1D6;font-size:13px;color:#0F2A43;">
                 <b>GER&Oacute;NIMO CRUZADO</b><br>
