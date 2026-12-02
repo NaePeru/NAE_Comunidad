@@ -242,6 +242,28 @@ Deno.serve(async (req) => {
                 reply_to: 'geronimo.cruzado.c@uni.edu.pe',
               }),
             });
+
+            // AVISO AL DUEÑO: matrícula automática registrada
+            await fetch('https://api.resend.com/emails', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${BREVO_KEY}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                from: 'NAE Sistema <informes@naeacademia.com>',
+                to: 'geronimo.cruzado.c@uni.edu.pe',
+                subject: `[Matrícula automática] ${primerNombre} → ${nombreCurso}`,
+                html: `<div style="font-family:Arial,sans-serif;padding:20px;font-size:15px;color:#1F2937;">
+                  <p><b>Nueva matrícula automática desde la comunidad:</b></p>
+                  <p>Alumno: <b>${perfil?.nombre || user.email}</b><br>
+                  Correo: ${user.email}<br>
+                  DNI: ${body?.dni || 'no proporcionado'}<br>
+                  Curso: <b>${nombreCurso}</b><br>
+                  Monto: S/ ${monto}</p>
+                  <p>La matrícula ya está registrada en la Secretaría. El alumno recibió su bienvenida con el grupo de WhatsApp.</p>
+                  <p style="font-size:12px;color:#9CA3AF;">(correo automático del sistema)</p>
+                </div>`,
+                reply_to: 'geronimo.cruzado.c@uni.edu.pe',
+              }),
+            });
           }
         } catch (errMail) {
           console.error('Correo de bienvenida fallo (no bloquea):', errMail);

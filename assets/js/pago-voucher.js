@@ -250,9 +250,14 @@ function initVoucherFunctions() {
         status.innerHTML = `
           <div style="font-size:48px; margin-bottom:12px;">🎉</div>
           <div style="font-size:18px; font-weight:700; color:var(--green); margin-bottom:8px;">¡Pago verificado!</div>
-          <div style="font-size:14px; color:var(--muted); margin-bottom:20px;">
+          <div style="font-size:14px; color:var(--muted); margin-bottom:8px;">
             Monto detectado: <strong style="color:#fff;">S/ ${result.monto}</strong><br>
             El curso ha sido desbloqueado.
+          </div>
+          <div style="font-size:13px; color:var(--muted); margin-bottom:16px; text-align:left; line-height:1.7; padding:0 12px;">
+            📧 <strong>Revisa tu correo:</strong> te enviamos la confirmación de tu matrícula.<br>
+            💬 <strong>Únete al grupo de WhatsApp del curso</strong> — ahí llega el enlace de cada clase:<br>
+            <a href="https://chat.whatsapp.com/DQnqos5PkyrC1Ty4drotY6" target="_blank" style="color:#3B82F6; font-weight:bold;">👉 Grupo del curso</a>
           </div>
           <button class="btn btn-primary" onclick="location.reload()" style="width:100%;">
             ▶ Entrar al curso
